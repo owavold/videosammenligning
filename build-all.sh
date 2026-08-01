@@ -23,7 +23,7 @@ rm -rf bin/Release/net8.0/osx-x64/publish
 dotnet publish -c Release -r osx-x64 --self-contained true -p:PublishSingleFile=false -v quiet
 bash build-mac.sh x64
 cd dist
-zip -r "VideoSammenligning-macOS-x64.zip" "TronderTV Videosammenligning.app" -q
+zip -r "VideoSammenligning-macOS-x64.zip" "Installer.command" "TronderTV Videosammenligning.app" -q
 rm -rf "TronderTV Videosammenligning.app"
 cd ..
 echo "  -> dist/VideoSammenligning-macOS-x64.zip"
@@ -34,7 +34,7 @@ rm -rf bin/Release/net8.0/osx-arm64/publish
 dotnet publish -c Release -r osx-arm64 --self-contained true -p:PublishSingleFile=false -v quiet
 bash build-mac.sh arm64
 cd dist
-zip -r "VideoSammenligning-macOS-arm64.zip" "TronderTV Videosammenligning.app" -q
+zip -r "VideoSammenligning-macOS-arm64.zip" "Installer.command" "TronderTV Videosammenligning.app" -q
 rm -rf "TronderTV Videosammenligning.app"
 cd ..
 echo "  -> dist/VideoSammenligning-macOS-arm64.zip"

@@ -100,9 +100,11 @@ cp "$VLC_LIB_SRC/libvlc.dylib" "$DEST_LIB/" 2>/dev/null || \
 cp "$VLC_LIB_SRC/libvlccore.dylib" "$DEST_LIB/" 2>/dev/null || \
     cp "$VLC_LIB_SRC/libvlccore.9.dylib" "$DEST_LIB/libvlccore.dylib"
 
-# Kopier plugins-mappen
+# Kopier plugins-mappen. Den MA ligge som soskenmappe til lib/, slik VLC.app
+# selv gjor det - libvlc finner plugins relativt til libvlccore, og appen
+# krasjer ved oppstart hvis mappen ligger inne i lib/.
 if [ -d "$VLC_PLUGINS_SRC" ]; then
-    cp -R "$VLC_PLUGINS_SRC" "$DEST_LIB/plugins"
+    cp -R "$VLC_PLUGINS_SRC" "$BUNDLE_DIR/Contents/MacOS/plugins"
 fi
 
 # Fjern den ubrukelige x64-only libvlc.dylib fra NuGet-pakken
@@ -157,6 +159,10 @@ cat > "$BUNDLE_DIR/Contents/Info.plist" << 'PLIST'
 </dict>
 </plist>
 PLIST
+
+# Legg installasjonsskriptet ved siden av appen sa det folger med i zip-en
+cp Installer.command dist/
+chmod +x dist/Installer.command
 
 echo ""
 echo "Ferdig: $BUNDLE_DIR"
