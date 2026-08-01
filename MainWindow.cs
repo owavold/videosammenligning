@@ -46,7 +46,9 @@ public class MainWindow : Window
         Height = 800;
         Background = new SolidColorBrush(Color.Parse("#0e1116"));
 
-        _libVLC = new LibVLC("--no-xlib");
+        // --no-xlib finnes bare i X11-bygg av VLC. Sendes den til macOS- eller
+        // Windows-bygg avviser libvlc_new hele opsjonslisten og returnerer null.
+        _libVLC = OperatingSystem.IsLinux() ? new LibVLC("--no-xlib") : new LibVLC();
         _player1 = new MediaPlayer(_libVLC);
         _player2 = new MediaPlayer(_libVLC);
 
