@@ -18,6 +18,8 @@ Skrivebordsapp for synkronisert avspilling av to videoer side ved side. Bygget m
 
 ## Installasjon
 
+Ferdigbygde filer ligger under [Releases](https://github.com/owavold/videosammenligning/releases).
+
 ### Windows
 
 **Forutsetninger:** Ingen - alt er inkludert i pakken.
@@ -36,12 +38,32 @@ Skrivebordsapp for synkronisert avspilling av to videoer side ved side. Bygget m
 
 **Forutsetninger:** macOS 11.0 eller nyere.
 
-1. Last ned `VideoSammenligning-macOS-arm64.zip`
-2. Pakk ut
-3. Dra `TronderTV Videosammenligning.app` til Programmer-mappen
-4. Forste gang: hoyreklilkk -> Apne (Gatekeeper-advarsel)
+Appen er ikke signert med et Apple Developer-sertifikat, og macOS stopper den derfor pa to mater: nedlasting via nettleser setter et karantene-flagg, og pa Apple Silicon krever systemet at koden har minst en ad-hoc-signatur for a fa lov til a kjore. Begge metodene under handterer dette.
 
-> Har du en eldre Intel-Mac (fra 2020 eller tidligere)? Bruk `VideoSammenligning-macOS-x64.zip` i stedet.
+**Metode 1 - installer fra terminal (anbefalt)**
+
+`curl` setter ikke karantene-flagget, sa denne veien gir ingen Gatekeeper-advarsel:
+
+```bash
+curl -L -o /tmp/vs.zip https://github.com/owavold/videosammenligning/releases/latest/download/VideoSammenligning-macOS-arm64.zip
+ditto -xk /tmp/vs.zip /tmp/vs
+mv "/tmp/vs/TronderTV Videosammenligning.app" /Applications/
+codesign --force --deep -s - "/Applications/TronderTV Videosammenligning.app"
+```
+
+`mv`-linjen er selve installasjonen - ingenting skal dras manuelt. Apne appen fra Launchpad eller Finder -> Programmer.
+
+**Metode 2 - last ned i nettleseren**
+
+1. Last ned `VideoSammenligning-macOS-arm64.zip` fra [Releases](https://github.com/owavold/videosammenligning/releases)
+2. Pakk ut (dobbeltklikk zip-en)
+3. Dobbeltklikk `Installer.command`
+
+`Installer.command` fjerner karantene-flagget, ad-hoc-signerer appen, kopierer den til Programmer-mappen og starter den. Blir selve `Installer.command` blokkert: hoyreklikk pa den -> Apne.
+
+> Ikke dra appen til Programmer-mappen uten a kjore `Installer.command` - da starter den ikke, og macOS melder at appen er skadet. Det skyldes den manglende signaturen, ikke at filen er odelagt.
+
+> Har du en eldre Intel-Mac (fra 2020 eller tidligere)? Bruk `VideoSammenligning-macOS-x64.zip` i stedet, og bytt `arm64` mot `x64` i kommandoene over.
 
 ### Linux
 
