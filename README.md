@@ -81,7 +81,6 @@ Dette kopierer programmet til `~/.local/bin/` og oppretter en .desktop-fil sa ap
 ### Bygg og kjor (utvikling)
 
 ```bash
-cd VideoSammenligning
 dotnet run
 ```
 
@@ -138,15 +137,15 @@ hdiutil create -volname "TronderTV Videosammenligning" \
 ## Prosjektstruktur
 
 ```
-VideoSammenligning/
-  Program.cs              # Oppstartspunkt
-  App.cs                  # Avalonia-applikasjon
-  MainWindow.cs           # Hovedvindu med all UI og logikk
-  VideoSammenligning.csproj  # Prosjektfil med avhengigheter
-  build-all.sh            # Bygger for alle plattformer
-  build-mac.sh            # Lager macOS .app-bundle
-  install.sh              # Linux-installasjonsskript
-  installer-win.iss       # Windows Inno Setup-skript
+Program.cs                 # Oppstartspunkt
+App.cs                     # Avalonia-applikasjon
+MainWindow.cs              # Hovedvindu med all UI og logikk
+VideoSammenligning.csproj  # Prosjektfil med avhengigheter
+build-all.sh               # Bygger for alle plattformer
+build-mac.sh               # Lager macOS .app-bundle
+install.sh                 # Linux-installasjonsskript
+Installer.command          # macOS-installasjonsskript (folger med i zip)
+installer-win.iss          # Windows Inno Setup-skript
 ```
 
 ## Teknologi
