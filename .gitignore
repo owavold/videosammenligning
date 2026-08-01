@@ -1,0 +1,19 @@
+# .NET build output
+**/bin/
+**/obj/
+
+# Build artifacts
+**/dist/
+
+# VLC cache
+vlc-macos-cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
